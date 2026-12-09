@@ -15,10 +15,10 @@ Send your branch to GitHub, open a pull request, and merge it.
 **In plain words:** your commits stay on your laptop until you push them to GitHub.
 
 ```
-git push -u origin write-the-readme
+git push -u origin add-sparkling-water
 ```
 - `origin` is the name Git gives to your repo on GitHub.
-- `-u origin write-the-readme` creates the branch on GitHub and links it to yours. After this first time, `git push` is enough.
+- `-u origin add-sparkling-water` creates the branch on GitHub and links it to yours. After this first time, `git push` is enough.
 
 ---
 
@@ -32,10 +32,10 @@ git push -u origin write-the-readme
 
 ### Open it
 
-1. Open your repo on GitHub, in your browser. A yellow banner says **write-the-readme had recent pushes**. Click **Compare & pull request**.
-2. Write a description of your change, in one or two sentences: *"Describes the shop, what it does so far, and who is building it."*
+1. Open your repo on GitHub, in your browser. A yellow banner says **add-sparkling-water had recent pushes**. Click **Compare & pull request**.
+2. The title is your commit message. In the description box, paste: *"Adds sparkling water (WTR-1L), the new product launching this week."* A description says what the change does, and why.
 3. Click **Create pull request**.
-<!-- test: pr "Describe the shop in the README" "Describes the shop, what it does so far, and who is building it." -->
+<!-- test: pr "Add sparkling water to the catalogue" "Adds sparkling water (WTR-1L), the new product launching this week." -->
 4. Open the **Files changed** tab. This is what a reviewer sees: every line you added.
 
 ### The automatic check
@@ -44,18 +44,18 @@ Within a minute or two, a comment appears on your pull request. It comes from th
 
 <!-- test: show -->
 ```text
-Step 1 of 28: Describe the shop in the README
-Week 1 · branch write-the-readme
+Step 1 of 28: Add sparkling water to the catalogue
+Week 1 · branch add-sparkling-water
 
 ✅ Ready to merge
 
 This step
-- ✅ README.md says what the shop is, and who built it
+- ✅ data/products.json is valid JSON, with the 13 products, including sparkling water
 - ✅ main is protected: changes go in through pull requests
 ```
-The grader knows which step of the handbook this is from the branch name, `write-the-readme`. It checks that the step is complete, and that every earlier step still works. Only then does GitHub let you merge, because you protected `main`.
+The grader knows which step of the handbook this is from the branch name, `add-sparkling-water`. It checks that the step is complete, and that every earlier step still works. Only then does GitHub let you merge, because you protected `main`.
 
-If something is marked ❌, the comment says what is wrong. Fix it on the same branch, commit, and push: the check runs again by itself.
+If something is marked ❌, the comment says what is wrong: for example, a missing comma in the JSON. Fix it on the same branch, commit, and push: the check runs again by itself.
 
 ### Merge it
 
@@ -63,7 +63,7 @@ If something is marked ❌, the comment says what is wrong. Fix it on the same b
 
 1. Click **Merge pull request**, then **Confirm merge**.
 2. Click **Delete branch**. The branch's work is now in `main`, so the branch is no longer needed.
-3. Open your repo's main page. Your README is now its front page: the first thing anyone visiting your repo sees.
+3. Open `data/products.json` on your repo's main page: sparkling water is at the end. Your first change is in the shop.
 
 ---
 
@@ -75,8 +75,8 @@ git checkout main
 git pull
 ```
 <!-- test: expect "Fast-forward" -->
-<!-- test: expect "README.md" -->
-**You'll see:** `Fast-forward`, and `README.md` in the list of changed files.
+<!-- test: expect "data/products.json" -->
+**You'll see:** `Fast-forward`, and `data/products.json` in the list of changed files.
 
 `git pull` downloads the latest changes from GitHub and applies them to your files. Run it every time you start new work, so you always build on the latest code.
 

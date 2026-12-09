@@ -2,13 +2,13 @@
 
 > **From Sarah, team lead**
 >
-> Welcome to the team. Before you write any code, let's set you up the way every engineer here works. Every change we make goes through Git and a pull request: it keeps a history of everything, and it lets the team check a change before it goes in. By the end of the week, I'd like to see your first pull requests merged.
+> Welcome to the team. Before you write any code, let's set you up the way every engineer here works. This week, every step is written out for you: just follow along. Every change we make goes through Git and a pull request: it keeps a history of everything, and it lets the team check a change before it goes in. By the end of the week, I'd like to see your first pull requests merged.
 
 ## What you will have by the end
 
 - VS Code, Git and the GitHub CLI on your laptop
-- Your repo cloned to your laptop: the start of the shop
-- The shop's README and its product catalogue, each added through a pull request, checked automatically and merged into `main`
+- Your repo on your laptop, with the shop the team has started: its README and product catalogue
+- Your first three tickets, each made through a pull request, checked automatically and merged into `main`: a new product, a `.gitignore`, and your name on the shop
 
 ## The plan
 
@@ -23,9 +23,9 @@
 
 Each pull request is one step, named by its branch. The grader checks that step, and every earlier step, and you can merge when they all pass. This week, it checks that:
 - `main` is protected, so changes go in through pull requests
-- `README.md` says what the shop is, and who built it (a `## Built by` section)
-- `.gitignore` keeps `.env` out of Git
 - `data/products.json` is valid JSON, with the 13 products, including the new sparkling water
+- `.gitignore` keeps `.env` out of Git
+- `README.md` has your name under **Built by**
 
 ## Interview questions you can answer after this week
 

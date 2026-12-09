@@ -120,7 +120,7 @@ gh repo create cloud-native-grocery-shop --public --clone
 cd cloud-native-grocery-shop
 ```
 - `gh repo create` creates a repo in your GitHub account. `--public` lets anyone see it, and `--clone` also downloads it to your laptop, to `$HOME/gradsfoundry/cloud-native-grocery-shop`.
-- `cd` moves into it. It is empty.
+- `cd` moves into it. It is empty for now.
 
 Your work folder now holds two repos:
 <!-- test: show -->
@@ -130,14 +130,19 @@ gradsfoundry
 └── cloud-native-grocery-shop     your repo: you build the shop here
 ```
 
-The team gives every new repo the same two starter files. Copy them in:
+The team has already started the shop: a README, the product catalogue, and the file that checks your work. Copy them in:
 ```
 Copy-Item -Recurse -Force $HOME/gradsfoundry/engineering-handbook/starter/* .
 ```
 - `Copy-Item` copies files. The `.` at the end means "here", the folder you are in: your repo.
 - `-Recurse` copies folders too, and `-Force` includes the `.github` folder.
 
-You get a one-line `README.md`, and `.github/workflows/grade.yml`, which asks the **grader** to check every pull request you open. Save this first version of your repo, and send it to GitHub. Part 2 explains these commands; for now, type them as they are:
+You get three things:
+- `README.md`: the shop's front page, saying what it is.
+- `data/products.json`: the shop's catalogue, 12 products.
+- `.github/workflows/grade.yml`: it asks the **grader** to check every pull request you open.
+
+Save this first version of your repo, and send it to GitHub. Part 2 explains these commands:
 ```
 git add .
 git commit -m "Start the shop"
@@ -163,7 +168,9 @@ code .
 ls
 ```
 <!-- test: expect "README.md" -->
-**You'll see** `README.md`. (The `.github` folder is there too.) Everything else in this repo, you will build. Open a terminal in the new VS Code window, and work there from now on.
+**You'll see** `data` and `README.md`. (The `.github` folder is there too.) Everything else in this repo, you will build.
+
+Open a terminal in the new VS Code window, and work there from now on. Take a few minutes to look around, as you would on your first day in any team: click `README.md`, then `data/products.json`. You don't need to change anything yet.
 
 ---
 

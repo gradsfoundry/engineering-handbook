@@ -2,13 +2,15 @@
 
 [Week 1](README.md) › Part 2 of 4
 
-Make a branch, write the shop's README, and save the change in Git.
+Take your first ticket: add a new product to the shop's catalogue, on a branch, and save the change in Git.
 
 ---
 
 > **From Sarah**
 >
-> Every project starts with its README: the front page of the repo, and the first thing anyone reads. Tell people what the shop is, and who is building it.
+> Your first ticket. We're launching sparkling water this week: please add it to the catalogue, `data/products.json`. It's a small change, which makes it a good one to learn the team's workflow on.
+
+At work, your first tasks are small changes to code the team already has. That is exactly what this is. Every step is below: follow them in order.
 
 ## 5. Branches
 
@@ -18,12 +20,12 @@ Make a branch, write the shop's README, and save the change in Git.
 
 **In plain words:** `main` holds the team's accepted code. You never change it directly. Instead, you create a branch, make your change there, and ask for it to be added to `main`. In this team, as in most companies, GitHub does not allow anyone to push to `main`.
 
-Create a branch for your first change:
+Create a branch for your ticket:
 ```
-git checkout -b write-the-readme
+git checkout -b add-sparkling-water
 ```
-<!-- test: expect "Switched to a new branch 'write-the-readme'" -->
-**You'll see:** `Switched to a new branch 'write-the-readme'`. The bottom-left corner of VS Code now shows `write-the-readme`.
+<!-- test: expect "Switched to a new branch 'add-sparkling-water'" -->
+**You'll see:** `Switched to a new branch 'add-sparkling-water'`. The bottom-left corner of VS Code now shows `add-sparkling-water`.
 
 ---
 
@@ -35,23 +37,35 @@ git checkout -b write-the-readme
 
 **In plain words:** a saved snapshot of your work, with a short message that says what changed. Saving a file in VS Code is not enough; the change is only in Git's history once you commit it.
 
-Open `README.md` in VS Code, and replace its one line with a description of the shop. Use this outline, in your own words, and put your name under **Built by**:
-<!-- test: write README.md -->
+### Make the change
+
+Open `data/products.json` in VS Code. It is a list of products, written in **JSON**: the list is inside `[ ]`, and each product is inside `{ }`. Products are separated by commas. You will learn more about JSON in week 3.
+
+Scroll to the end of the file. The last two lines close product 12, then the list:
+<!-- test: show -->
 ```text
-# Grocery shop
-
-The backend of an online grocery shop. Customers browse products, place orders and pay for them.
-
-## What it does
-
-- Products: the shop's catalogue
-- Orders and payments: coming soon
-
-## Built by
-
-Your Name, with [Grads Foundry](https://gradsfoundry.io)
+  }
+]
 ```
-Save it with **Ctrl+S**. `.md` files use **Markdown**, a simple way to format text: `#` makes a heading, `##` a smaller one, and `-` a list item. GitHub shows them formatted.
+Select those two lines, and replace them with these. Copy them exactly:
+<!-- test: edit data/products.json "  }\n]" => "  },\n  {\n    \"id\": 13,\n    \"sku\": \"WTR-1L\",\n    \"name\": \"Sparkling water 1 L\",\n    \"category\": \"Drinks\",\n    \"price\": 110,\n    \"currency\": \"USD\",\n    \"in_stock\": true\n  }\n]" -->
+<!-- test: show -->
+```text
+  },
+  {
+    "id": 13,
+    "sku": "WTR-1L",
+    "name": "Sparkling water 1 L",
+    "category": "Drinks",
+    "price": 110,
+    "currency": "USD",
+    "in_stock": true
+  }
+]
+```
+The first line now ends with a comma, `},`: it separates product 12 from your new product 13. Save the file with **Ctrl+S**.
+
+### See what changed
 
 Ask Git what has changed:
 ```
@@ -60,17 +74,26 @@ git status
 **You'll see:**
 ```text
 Changes not staged for commit:
-        modified:   README.md
+        modified:   data/products.json
 ```
 Git has noticed that the file changed, but the change is not saved in its history yet.
 
+See the exact lines you changed:
+```
+git diff
+```
+<!-- test: expect "Sparkling water 1 L" -->
+**You'll see** your new lines, each marked with `+`, and the old `}` marked with `-`, because it became `},`. Check it before you commit. (If the output fills the screen, press **q** to leave.)
+
+### Commit it
+
 Choose the file for your next commit:
 ```
-git add README.md
+git add data/products.json
 ```
 Commit it, with a message:
 ```
-git commit -m "Describe the shop in the README"
+git commit -m "Add sparkling water to the catalogue"
 ```
 <!-- test: expect "1 file changed" -->
 **You'll see:** `1 file changed`, with the number of lines added and removed.
@@ -79,33 +102,11 @@ See your history:
 ```
 git log --oneline
 ```
-**You'll see** your commit at the top, and the commit that created the repo below it.
+**You'll see** your commit at the top, and `Start the shop` below it.
 
 ### A good commit message
 
-A commit message tells your team what the change does, in a few words: *"Describe the shop in the README"*, *"Fix the order total"*, *"Add a health check"*. Avoid messages such as *"update"*, *"changes"* or *"final"*. In a year, nobody will know what they meant.
-
-### See exactly what changed
-
-Add a section to the end of `README.md`, listing what the shop is built with so far. You will add to it every week:
-<!-- test: append README.md -->
-```text
-## Built with
-
-- Git and GitHub
-```
-Save it. Then:
-```
-git diff
-```
-<!-- test: expect "+## Built with" -->
-**You'll see** your new lines, each marked with `+`. `git diff` shows the exact lines you changed but have not yet committed. (If the output fills the screen, press **q** to leave.)
-
-Commit it:
-```
-git add README.md
-git commit -m "List what the shop is built with"
-```
+A commit message tells your team what the change does, in a few words: *"Add sparkling water to the catalogue"*, *"Fix the order total"*, *"Add a health check"*. Avoid messages such as *"update"*, *"changes"* or *"final"*. In a year, nobody will know what they meant.
 
 ---
 

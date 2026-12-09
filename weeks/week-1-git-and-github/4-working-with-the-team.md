@@ -2,7 +2,7 @@
 
 [Week 1](README.md) › Part 4 of 4
 
-Keep files out of Git that don't belong there, then add the shop's products, on your own.
+Two more tickets: keep secrets out of Git, then add yourself to the team.
 
 ---
 
@@ -36,9 +36,14 @@ git add .gitignore
 git commit -m "Add a .gitignore"
 git push -u origin add-gitignore
 ```
-Open a pull request with a description, wait for the check, and merge it. Then:
+Then, as in Part 3:
+1. On GitHub, click **Compare & pull request**. In the description, paste: *"Keeps secrets (.env) and generated files out of Git."* Click **Create pull request**.
+2. Wait for the grader's comment: **Ready to merge**.
+3. Click **Merge pull request**, **Confirm merge**, then **Delete branch**.
 <!-- test: pr "Add a .gitignore" "Keeps secrets (.env) and generated files out of Git." -->
 <!-- test: merge -->
+
+Back on your laptop, bring `main` up to date:
 ```
 git checkout main
 git pull
@@ -46,36 +51,37 @@ git pull
 
 ---
 
-## 11. On your own: the product catalogue
+## 11. Add yourself to the team
 
 > **From Sarah**
 >
-> The shop needs its products. The team keeps the catalogue in the engineering handbook, in `data/products.json`. Bring it into your repo, in a `data` folder. And we are launching a new product this week: please add it at the end of the list.
-> <!-- test: show -->
-> ```json
->   {
->     "id": 13,
->     "sku": "WTR-1L",
->     "name": "Sparkling water 1 L",
->     "category": "Drinks",
->     "price": 110,
->     "currency": "USD",
->     "in_stock": true
->   }
-> ```
+> Last ticket of the week: put your name on the shop. Everyone who joins adds themselves in their first week.
 
-This time, there are no step-by-step instructions. Use the loop you have learned: branch, change, commit, push, pull request, merge, pull.
+It is a small, safe change, and it goes through the same workflow as every other change.
 
-Some help:
-- `mkdir data` creates the folder. `cp $HOME/gradsfoundry/engineering-handbook/data/products.json data/` copies the file from the handbook.
-- Open the file and look at it before you change it. It is **JSON**: a list, in `[ ... ]`, of products, each in `{ ... }`. You will learn more about it in week 3.
-- Products are separated by commas: add a comma after the `}` of product 12. There is no comma after the last product.
-- In the pull request description, say what you added, and why.
-
-<!-- test: answer week-1/catalogue -->
-The check reads the file as JSON. If you made a mistake, such as a missing comma, its message says where.
-
-When this third pull request is merged, you have finished this week. Open your repo on GitHub: the shop has its README and its products.
+```
+git checkout -b add-yourself
+```
+Open `README.md`. Under **Built by**, it says `Your Name`. Replace those two words with your own name, and leave the rest of the line as it is:
+<!-- test: replace README.md "with [Grads Foundry]" -->
+```text
+Your Name, with [Grads Foundry](https://gradsfoundry.io)
+```
+Save it. Check the change, then commit and push it:
+```
+git diff
+git add README.md
+git commit -m "Add myself to the team"
+git push -u origin add-yourself
+```
+Open the pull request, with the description *"Adds my name to the README."*, wait for **Ready to merge**, and merge it:
+<!-- test: pr "Add myself to the team" "Adds my name to the README." -->
+<!-- test: merge -->
+```
+git checkout main
+git pull
+```
+Open your repo on GitHub. Its front page now shows the shop, and your name under **Built by**: the first thing anyone visiting your repo sees.
 
 ---
 

@@ -8,7 +8,7 @@ Read the product list from a file, and serve it from your API.
 
 ## 1. The product list
 
-You added the shop's product catalogue in week 1, in `data/products.json`: 13 products. The first one is:
+The shop's product catalogue is in `data/products.json`: 13 products, including the sparkling water you added in week 1. The first one is:
 <!-- test: show -->
 ```json
 {
