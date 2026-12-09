@@ -44,7 +44,7 @@ Within a minute or two, a comment appears on your pull request. It comes from th
 
 <!-- test: show -->
 ```text
-Step 1 of 28: Add sparkling water to the catalogue
+Step 1 of 32: Add sparkling water to the catalogue
 Week 1 · branch add-sparkling-water
 
 ✅ Ready to merge
