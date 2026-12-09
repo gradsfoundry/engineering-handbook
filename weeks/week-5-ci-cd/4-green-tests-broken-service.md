@@ -2,7 +2,7 @@
 
 [Week 5](README.md) › Part 4 of 4
 
-An incident where every check is green, but the service is broken. Find it, fix it, and add a check so it cannot happen again.
+An incident where every check is green, but the service is broken. Find it, fix it, and add a check so it cannot happen again. Then test the whole service in CI, with your first secret.
 
 ---
 
@@ -108,9 +108,60 @@ Ship it all in one pull request: *"Copy every Python file into the image, and sm
 
 ---
 
+## 9. A test of the whole shop, and your first secret
+
+> **From Arun**
+>
+> The smoke test proves the orders image starts. It doesn't prove the shop works: orders with its database, the way it runs for real. Let's start the whole thing in CI, on every pull request.
+
+```
+git checkout main
+git pull
+git checkout -b test-the-whole-shop
+```
+In `.github/workflows/ci.yml`, add a third job at the end of the file. Indent it like `test:` and `images:`, two spaces in:
+<!-- test: append .github/workflows/ci.yml -->
+```yaml
+  shop:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start orders and its database
+        run: docker compose up -d --build --wait db orders
+      - name: Check orders answers
+        run: curl --fail http://localhost:8000/health
+```
+- `docker compose up ... db orders` starts the same database and orders service as on your laptop. `--wait` waits until they are running, and fails if one of them can't start.
+- `${{ secrets.POSTGRES_PASSWORD }}` reads a **secret** called `POSTGRES_PASSWORD`. On your laptop, Compose reads the password from `.env`. But `.env` is never committed, so CI doesn't have it. Without a password, PostgreSQL refuses to start, and so does the job.
+
+### Store the secret on GitHub
+
+**Official docs:** [Using secrets in GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
+
+At work, this is how you give CI a password: on the repo's settings page. Open your repo on GitHub, then:
+1. Click **Settings**.
+2. In the sidebar, under **Security**, click **Secrets and variables**, then **Actions**.
+3. On the **Secrets** tab, click **New repository secret**.
+4. **Name:** `POSTGRES_PASSWORD`. **Secret:** a new long password, such as a random string from a password manager. It does not need to match your `.env`: CI creates a new, empty database for every run.
+5. Click **Add secret**.
+<!-- test: run "gh secret set POSTGRES_PASSWORD --body ci-database-password-for-tests" -->
+
+The secret is now listed, with when it was last updated. Nobody can read its value again, not even you: you can only replace it, or remove it.
+
+Ship it: *"Start orders and its database in CI"*.
+<!-- test: ship "Start orders and its database in CI" -->
+
+On the pull request, open the checks and click **CI / shop**, then open the step **Start orders and its database**. At the top, under `env:`, the password shows as `***`: GitHub hides a secret's value in every log.
+
+<!-- test: main-ci -->
+---
+
 ## Week 5 complete
 
-Every pull request is now tested automatically. Every merge builds the images, checks they start, and pushes them to the registry, tagged with their commit. That is a CI/CD pipeline, and you built it.
+Every pull request is now tested automatically, including the whole service with its database, using a password kept as a GitHub secret. Every merge builds the images, checks they start, and pushes them to the registry, tagged with their commit. That is a CI/CD pipeline, and you built it.
 
 ### Interview questions
 
@@ -121,7 +172,7 @@ Continuous integration: every change is tested automatically when it is pushed. 
 On a pull request, the tests for each service run in parallel. On a merge into `main`, each service is built into an image, the orders image is smoke-tested, and the images are pushed to GitHub Container Registry, tagged with the commit ID.
 
 **Where do you keep secrets for CI?**
-In the CI system's secrets store, never in Git or in workflow files. GitHub gives each run a short-lived `GITHUB_TOKEN`; larger teams use a secrets manager.
+In the CI system's secrets store, never in Git or in workflow files. In GitHub, under the repo's **Settings** › **Secrets and variables** › **Actions**; the workflow reads them as `${{ secrets.NAME }}`, and GitHub hides their values in logs. GitHub also gives each run a short-lived `GITHUB_TOKEN`. Larger teams use a secrets manager.
 
 **What is a smoke test?**
 A quick check that the built software starts and answers at all, such as calling its health check, before anything more is done with it.

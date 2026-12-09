@@ -10,6 +10,7 @@ On every pull request:
 ```text
 ✓ CI / test (orders)     Successful in 15s
 ✓ CI / test (payments)   Successful in 12s
+✓ CI / shop              Successful in 40s
 ```
 On every merge into `main`: images for orders and payments, built, smoke-tested and pushed to GitHub Container Registry, tagged with the commit they came from.
 
@@ -29,6 +30,7 @@ The grader checks that:
 - it builds images only after the tests pass, smoke-tests the orders image, and pushes the images
 - your workflow's latest run on `main` succeeded (this turns green after you merge)
 - `docs/incidents/image-would-not-start.md` has your incident note
+- CI starts orders and its database, with the password read from a GitHub secret
 - `README.md` shows the CI status badge
 
 ## Interview questions you can answer after this week
