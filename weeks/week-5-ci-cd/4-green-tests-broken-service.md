@@ -130,11 +130,12 @@ In `.github/workflows/ci.yml`, add a third job at the end of the file. Indent it
     steps:
       - uses: actions/checkout@v7
       - name: Start orders and its database
-        run: docker compose up -d --build --wait db orders
+        run: docker compose up -d --build db orders
       - name: Check orders answers
-        run: curl --fail http://localhost:8000/health
+        run: curl --fail --retry 15 --retry-delay 2 --retry-all-errors http://localhost:8000/health
 ```
-- `docker compose up ... db orders` starts the same database and orders service as on your laptop. `--wait` waits until they are running, and fails if one of them can't start.
+- `docker compose up ... db orders` starts the same database and orders service as on your laptop. Orders waits for the database's health check, as you set up in week 4, so if the database can't start, this step fails.
+- `curl --retry 15 --retry-delay 2 --retry-all-errors` tries again every 2 seconds, up to 15 times, while orders starts.
 - `${{ secrets.POSTGRES_PASSWORD }}` reads a **secret** called `POSTGRES_PASSWORD`. On your laptop, Compose reads the password from `.env`. But `.env` is never committed, so CI doesn't have it. Without a password, PostgreSQL refuses to start, and so does the job.
 
 ### Store the secret on GitHub
