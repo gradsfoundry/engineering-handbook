@@ -118,7 +118,7 @@ resource "aws_vpc_security_group_ingress_rule" "shop_web_from_cloudfront" {
 
 resource "aws_vpc_security_group_ingress_rule" "shop_keys_from_payments" {
   security_group_id            = aws_security_group.shop.id
-  description                  = "Keycloak's public keys, for payments"
+  description                  = "Keycloak public keys, for payments"
   ip_protocol                  = "tcp"
   from_port                    = 8080
   to_port                      = 8080
@@ -311,11 +311,12 @@ resource "aws_ssm_parameter" "setting" {
 
 ```
 cd infra
+$account = aws sts get-caller-identity --query Account --output text
 terraform init -backend-config="bucket=shop-tfstate-$account" -backend-config="region=ap-south-1"
 terraform plan
 ```
 <!-- test: expect "Plan: 29 to add, 0 to change, 0 to destroy." -->
-`init` again, because `random` is a new provider. If you closed the terminal since Part 1, set `$account` again first: `$account = aws sts get-caller-identity --query Account --output text`.
+`init` again, because `random` is a new provider. The first line sets `$account` again, in case you closed the terminal since Part 1.
 
 Read the plan: the network, the five firewall rules, the role, the two servers, the secrets. `Plan: 29 to add`. Apply it:
 <!-- test: instead "terraform apply -auto-approve" "the test answers yes for you" -->

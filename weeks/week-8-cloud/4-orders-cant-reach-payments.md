@@ -37,8 +37,8 @@ terraform apply
 ```
 <!-- test: expect "Apply complete!" -->
 Type `yes`. Now open your shop on your phone, and order something. The page waits, and then: *payments service unreachable*. Try two or three times.
-<!-- test: run "curl.exe -s -X POST $(terraform output -raw shop_url)/realms/shop/protocol/openid-connect/token -d grant_type=password -d client_id=shop-app -d username=alice -d password=alice-password -o $HOME/token-aws.json" -->
-<!-- test: run "curl.exe -s -X POST $(terraform output -raw shop_url)/api/orders -H \"Authorization: Bearer $((Get-Content $HOME/token-aws.json | ConvertFrom-Json).access_token)\" -H \"Content-Type: application/json\" -d \"@../services/orders/order.json\"" -->
+<!-- test: run "curl.exe -s -X POST \"$(terraform output -raw shop_url)/realms/shop/protocol/openid-connect/token\" -d grant_type=password -d client_id=shop-app -d username=alice -d password=alice-password -o $HOME/token-aws.json" -->
+<!-- test: run "curl.exe -s -X POST \"$(terraform output -raw shop_url)/api/orders\" -H \"Authorization: Bearer $((Get-Content $HOME/token-aws.json | ConvertFrom-Json).access_token)\" -H \"Content-Type: application/json\" -d \"@../services/orders/order.json\"" -->
 <!-- test: expect "payments service unreachable" -->
 
 ### Your alert, and your logs
@@ -93,8 +93,8 @@ terraform apply
 ```
 <!-- test: expect "Apply complete!" -->
 Type `yes`, and order again on your phone: **paid**. Within a minute or two, the alert goes back to **Normal**.
-<!-- test: run "curl.exe -s -X POST $(terraform output -raw shop_url)/realms/shop/protocol/openid-connect/token -d grant_type=password -d client_id=shop-app -d username=alice -d password=alice-password -o $HOME/token-aws.json" -->
-<!-- test: run "curl.exe -s -X POST $(terraform output -raw shop_url)/api/orders -H \"Authorization: Bearer $((Get-Content $HOME/token-aws.json | ConvertFrom-Json).access_token)\" -H \"Content-Type: application/json\" -d \"@../services/orders/order.json\"" -->
+<!-- test: run "curl.exe -s -X POST \"$(terraform output -raw shop_url)/realms/shop/protocol/openid-connect/token\" -d grant_type=password -d client_id=shop-app -d username=alice -d password=alice-password -o $HOME/token-aws.json" -->
+<!-- test: run "curl.exe -s -X POST \"$(terraform output -raw shop_url)/api/orders\" -H \"Authorization: Bearer $((Get-Content $HOME/token-aws.json | ConvertFrom-Json).access_token)\" -H \"Content-Type: application/json\" -d \"@../services/orders/order.json\"" -->
 <!-- test: expect "\"status\":\"paid\"" -->
 
 Why was "the shop group" right all along? A rule that names a security group means *"any server in that group"*, whatever its address. Addresses change whenever a server is replaced; the group doesn't. And the group already allows only the shop server: it was as tight as it could be.
@@ -127,7 +127,10 @@ In this incident, Arun's change was applied from a laptop before anyone reviewed
 
 ## 18. Remove everything
 
-The week's work is in your repo. Now remove what runs on AWS, so it stops using your credits. First stop the pipeline deploying:
+The week's work is in your repo. Your last merge started a deploy, so let it finish first. Open your repo's **Actions** tab, and wait until the run for *"Let orders reach payments again"* on `main` shows a green tick, `deploy` included. If you removed the role while that deploy was still signing in to AWS, the deploy would fail, and `main` would end the week red.
+<!-- test: main-ci -->
+
+Now remove what runs on AWS, so it stops using your credits. First stop the pipeline deploying:
 ```
 gh variable delete AWS_DEPLOY_ROLE
 ```

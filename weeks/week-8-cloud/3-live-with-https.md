@@ -148,6 +148,17 @@ The role may do one thing: send the deploy command to the shop's two servers, th
 <!-- test: write infra/github.tf -->
 ```hcl
 # Lets your pipeline deploy, with short-lived credentials and no stored AWS key.
+
+# Your account's and your repo's numbers on GitHub. The pipeline's token names them.
+data "http" "repo" {
+  url = "https://api.github.com/repos/${var.repository}"
+}
+
+locals {
+  repo         = jsondecode(data.http.repo.response_body)
+  main_subject = "repo:${local.repo.owner.login}@${local.repo.owner.id}/${local.repo.name}@${local.repo.id}:ref:refs/heads/main"
+}
+
 resource "aws_iam_openid_connect_provider" "github" {
   url            = "https://token.actions.githubusercontent.com"
   client_id_list = ["sts.amazonaws.com"]
@@ -164,7 +175,7 @@ resource "aws_iam_role" "deploy" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:${var.repository}:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = local.main_subject
         }
       }
     }]
@@ -199,6 +210,8 @@ resource "aws_iam_role_policy" "deploy" {
 ```
 The `Condition` is the important part: only tokens for **your** repo, on **`main`**, may take on this role. A pull request, a branch, or anyone else's repo gets nothing.
 
+The token names your repo by its numbers as well as its name: *"`repo:OWNER@OWNER-ID/REPO@REPO-ID:ref:refs/heads/BRANCH`"* ([GitHub Docs](https://docs.github.com/en/actions/reference/security/oidc)). The numbers never change, so if someone later takes a name you gave up, their tokens still don't match. The `data "http"` block reads your repo's public details from GitHub's API, and `main_subject` builds that exact text. To see it yourself, open `https://api.github.com/repos/your-username/cloud-native-grocery-shop` in your browser: `id`, and `owner` › `id`.
+
 Create `infra/outputs.tf`, so Terraform prints what you need next:
 <!-- test: write infra/outputs.tf -->
 ```hcl
@@ -215,10 +228,12 @@ output "deploy_role" {
 Build it:
 ```
 cd infra
+$account = aws sts get-caller-identity --query Account --output text
+terraform init -backend-config="bucket=shop-tfstate-$account" -backend-config="region=ap-south-1"
 terraform plan
 ```
 <!-- test: expect "Plan: 5 to add, 0 to change, 0 to destroy." -->
-**You'll see** `Plan: 5 to add`: the distribution, the URL setting, and the GitHub sign-in, role and policy.
+`init` again, because `http` is a new provider. **You'll see** `Plan: 5 to add`: the distribution, the URL setting, and the GitHub sign-in, role and policy.
 <!-- test: instead "terraform apply -auto-approve" "the test answers yes for you" -->
 ```
 terraform apply
@@ -324,7 +339,7 @@ Open it in your browser. Then open it on your phone. That is your shop, live on 
 
 Send the link to a friend. It works for them too: anyone can sign in as `bob`.
 
-<!-- test: run "curl.exe -s $(terraform -chdir=infra output -raw shop_url)/api/products" -->
+<!-- test: run "curl.exe -s \"$(terraform -chdir=infra output -raw shop_url)/api/products\"" -->
 <!-- test: expect "Ground coffee" -->
 
 ### Your dashboard, on AWS

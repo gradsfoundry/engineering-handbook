@@ -132,6 +132,10 @@ terraform {
       source  = "hashicorp/random"
       version = "~> 3.6"
     }
+    http = {
+      source  = "hashicorp/http"
+      version = "~> 3.4"
+    }
   }
   backend "s3" {
     key          = "shop.tfstate"
@@ -164,7 +168,7 @@ variable "alert_email" {
   type        = string
 }
 ```
-- `required_providers`: the plugins Terraform uses to talk to AWS, and to make random passwords (Part 2).
+- `required_providers`: the plugins Terraform uses to talk to AWS, to make random passwords (Part 2), and to read your repo's details from GitHub (Part 3).
 - `backend "s3"`: keep the state in S3, in the file `shop.tfstate`. `use_lockfile` stops two people changing the same infrastructure at once.
 - `default_tags`: every resource gets the tag `Project = shop`, so you can always find, and remove, what belongs to the shop.
 - `variable`: settings, with a description. `repository` and `alert_email` have no default: you give them next.
